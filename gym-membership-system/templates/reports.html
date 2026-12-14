@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="report-grid">
+    <article class="panel">
+        <div class="panel-heading"><div><p class="eyebrow">MEMBERSHIP STATISTICS</p><h2>Memberships by status</h2></div></div>
+        <div class="table-wrap"><table><thead><tr><th>Status</th><th>Memberships</th></tr></thead><tbody>
+        {% for item in membership_stats %}<tr><td><span class="status status-{{ item.status }}">{{ item.status|title }}</span></td><td>{{ item.total }}</td></tr>
+        {% else %}<tr><td colspan="2" class="empty-state">No membership data yet.</td></tr>{% endfor %}
+        </tbody></table></div>
+    </article>
+    <article class="panel">
+        <div class="panel-heading"><div><p class="eyebrow">PAYMENT REVENUE</p><h2>Paid transactions by month</h2></div></div>
+        <div class="table-wrap"><table><thead><tr><th>Month</th><th>Payments</th><th>Revenue</th></tr></thead><tbody>
+        {% for item in payment_revenue %}<tr><td>{{ item.month }}</td><td>{{ item.payment_count }}</td><td><strong>{{ item.revenue|currency }}</strong></td></tr>
+        {% else %}<tr><td colspan="3" class="empty-state">No paid transactions yet.</td></tr>{% endfor %}
+        </tbody></table></div>
+    </article>
+</section>
+<article class="panel table-panel section-gap">
+    <div class="panel-heading"><div><p class="eyebrow">CLASS PARTICIPATION</p><h2>Registrations &amp; attendance</h2></div></div>
+    <div class="table-wrap"><table><thead><tr><th>Class</th><th>Date</th><th>Registrations</th><th>Attended</th></tr></thead><tbody>
+    {% for item in class_stats %}<tr><td><strong>{{ item.class_name }}</strong></td><td>{{ item.class_date }}</td><td>{{ item.registrations }}</td><td>{{ item.attended or 0 }}</td></tr>
+    {% else %}<tr><td colspan="4" class="empty-state">No class data yet.</td></tr>{% endfor %}
+    </tbody></table></div>
+</article>
+{% endblock %}

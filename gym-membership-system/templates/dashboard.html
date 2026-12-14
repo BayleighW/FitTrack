@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="welcome-row">
+    <div>
+        <p class="eyebrow">OVERVIEW</p>
+        <h2>Your gym at a glance</h2>
+        <p class="muted">A live summary of members, memberships, and collected payments.</p>
+    </div>
+    <a class="button button-primary" href="/members">＋ Add a member</a>
+</section>
+
+<section class="stat-grid">
+    <article class="stat-card"><span class="stat-icon blue">M</span><p>Total members</p><strong>{{ totals.members }}</strong></article>
+    <article class="stat-card"><span class="stat-icon green">A</span><p>Active memberships</p><strong>{{ totals.active_memberships }}</strong></article>
+    <article class="stat-card"><span class="stat-icon amber">E</span><p>Expired memberships</p><strong>{{ totals.expired_memberships }}</strong></article>
+    <article class="stat-card"><span class="stat-icon purple">$</span><p>Payment revenue</p><strong>{{ totals.revenue|currency }}</strong></article>
+</section>
+
+<section class="chart-grid">
+    <article class="panel">
+        <div class="panel-heading"><div><p class="eyebrow">MEMBERSHIPS</p><h2>Membership status</h2></div></div>
+        {% if membership_chart %}
+            <div class="bar-chart">
+            {% for item in membership_chart %}
+                <div class="bar-row"><span>{{ item.label|title }}</span><div class="bar-track"><div class="bar-fill" style="width: {{ item.width }}%"></div></div><strong>{{ item.value }}</strong></div>
+            {% endfor %}
+            </div>
+        {% else %}<p class="empty-state">Membership data will appear here when assignments are added.</p>{% endif %}
+    </article>
+    <article class="panel">
+        <div class="panel-heading"><div><p class="eyebrow">LAST SIX MONTHS</p><h2>Collected revenue</h2></div></div>
+        {% if revenue_chart %}
+            <div class="bar-chart">
+            {% for item in revenue_chart %}
+                <div class="bar-row"><span>{{ item.label }}</span><div class="bar-track"><div class="bar-fill bar-green" style="width: {{ item.width }}%"></div></div><strong>{{ item.value|currency }}</strong></div>
+            {% endfor %}
+            </div>
+        {% else %}<p class="empty-state">Paid transactions will appear here.</p>{% endif %}
+    </article>
+</section>
+{% endblock %}
