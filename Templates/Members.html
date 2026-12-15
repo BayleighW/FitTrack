@@ -1,1 +1,62 @@
 
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>GymFlow - Members</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<h1>GymFlow Members</h1>
+
+<h2>Add a Member</h2>
+
+<form method="POST" action="/members/add">
+    <input name="first_name" placeholder="First Name" required>
+    <input name="last_name" placeholder="Last Name" required>
+    <input name="email" type="email" placeholder="Email">
+    <input name="phone" placeholder="Phone">
+    <button type="submit">Add Member</button>
+</form>
+
+<h2>Search Members</h2>
+
+<form method="GET" action="/members">
+    <input name="search" placeholder="Search by name or email">
+    <button type="submit">Search</button>
+</form>
+
+<h2>Member List</h2>
+
+<table border="1">
+    <tr>
+        <th>ID</th>
+        <th>First Name</th>
+        <th>Last Name</th>
+        <th>Email</th>
+        <th>Phone</th>
+        <th>Actions</th>
+    </tr>
+
+    {% for member in members %}
+    <tr>
+        <td>{{ member[0] }}</td>
+        <td>{{ member[1] }}</td>
+        <td>{{ member[2] }}</td>
+        <td>{{ member[3] }}</td>
+        <td>{{ member[4] }}</td>
+        <td>
+            <a href="/members/edit/{{ member[0] }}">Edit</a>
+            <form method="POST"
+                  action="/members/delete/{{ member[0] }}"
+                  style="display:inline">
+                <button type="submit">Delete</button>
+            </form>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+</body>
+</html>
