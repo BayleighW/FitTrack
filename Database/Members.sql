@@ -12,4 +12,5 @@ CREATE TABLE IF NOT EXISTS Members (
 INSERT INTO Members (first_name, last_name, email, phone)
 VALUES
 ('Alex', 'Johnson', 'alex@example.com', '555-111-2222'),
-('Jordan', 'Smith', 'jordan@example.com', '555-333-4444');
+('Jordan', 'Smith', 'jordan@example.com', '555-333-4444')
+ON DUPLICATE KEY UPDATE email = VALUES(email);
