@@ -1,31 +1,79 @@
-# GymFlow — Partner 2
-Standalone local classroom demo. Requires Python 3, MySQL 8.0.16+ and a MySQL account with SELECT, INSERT, UPDATE, DELETE privileges on the demo database.
+# GymFlow
 
-## Setup inside Ubuntu
-Run from this folder:
+GymFlow is a local classroom gym-management application built with Python, CherryPy, MySQL, PyMySQL, and Jinja2.
 
-    sudo mysql < demo_members.sql
-    sudo mysql gymflow_demo < classes.sql
+## What is included in this branch
 
-Create a local application account in `sudo mysql` (replace the example password):
+- Member management: add, search, edit, view, and delete members.
+- Membership plans: create and view plans.
+- Membership assignments: assign a plan to a member and calculate the end date from the plan duration.
+- Payments: record cash, card, or other payments with Paid, Pending, or Failed status.
+- Revenue: calculate the total of payments marked Paid.
 
-    CREATE USER 'gymflow'@'localhost' IDENTIFIED BY 'replace-with-your-own-password';
-    GRANT SELECT, INSERT, UPDATE, DELETE ON gymflow_demo.* TO 'gymflow'@'localhost';
-    EXIT;
+This branch runs the member, membership, and payment section on its own. It does not require the partner's classes application.
 
-Then in the terminal:
+## Requirements
 
-    sudo apt install python3-venv
-    python3 -m venv .venv
-    source .venv/bin/activate
-    pip install -r requirements.txt
-    read -rsp 'MySQL password: ' DB_PASSWORD; echo
-    export DB_PASSWORD
-    python classes_app.py
+- Python 3
+- MySQL 8.0.16 or newer
 
-Open http://localhost:8080 inside Ubuntu. Add a trainer, then a future class, then register Alex or Jordan. Set capacity to 1 and try a second registration. For attendance testing create a class in the near future, register, then wait until it starts. Ctrl+C stops the server.
+Install the Python packages:
 
-## Integration
-Do not import demo_members.sql into the shared database. Partner 1 must create Members(member_id INT primary key, first_name, last_name) first; confirm exact case and signedness. Import classes.sql into the shared database, set DB_NAME to its name, and grant the app account appropriate privileges. Import ClassesApp in the shared CherryPy app and mount it at /fitness/ (or attach it as a child controller). The links are relative. Coordinate port, credentials and styling. This demo has no authentication, CSRF protection, membership eligibility checks or trainer schedule collision checks; do not expose it publicly. Class deletion preserves registration history by rejecting deletes with dependent records.
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+```
 
-Python syntax checked only; MySQL/browser integration has not been run here.
+## Create the database
+
+From the repository root, create the database:
+
+```bash
+sudo mysql -e "CREATE DATABASE IF NOT EXISTS gymflow_demo;"
+```
+
+Import the SQL files in this order:
+
+```bash
+sudo mysql gymflow_demo < Database/Members.sql
+sudo mysql gymflow_demo < Database/Membership.sql
+sudo mysql gymflow_demo < Database/Payments.sql
+```
+
+Create a local MySQL account (choose your own password):
+
+```sql
+CREATE USER 'gymflow'@'localhost' IDENTIFIED BY 'choose-a-password';
+GRANT SELECT, INSERT, UPDATE, DELETE ON gymflow_demo.* TO 'gymflow'@'localhost';
+FLUSH PRIVILEGES;
+```
+
+If the `gymflow` account already exists, use `ALTER USER` to change its password instead of running `CREATE USER` again.
+
+## Start GymFlow
+
+Activate the virtual environment if it is not already active, then set the database password and start the application:
+
+```bash
+export DB_HOST=localhost
+export DB_USER=gymflow
+export DB_NAME=gymflow_demo
+export DB_PASSWORD='your-mysql-password'
+python members_app.py
+```
+
+Open **http://localhost:8080** in your browser. The Members, Memberships, and Payments pages are available from the top navigation.
+
+Press `Ctrl+C` in the terminal to stop the server.
+
+## Important notes
+
+- This is a local classroom demo. Do not expose it to the public internet.
+- The application records payment information for demonstration only. It does not process real card payments.
+- A member with existing membership or class-registration records cannot be deleted because those records reference the member.
+- Keep your MySQL password private. Do not commit it to GitHub.
+
+## Branch
+
+Work is on the `person1-members` branch. Review and test it before merging it into `main`.
