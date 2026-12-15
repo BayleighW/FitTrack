@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>GymFlow | Edit Member</title><link rel="stylesheet" href="/static/style.css"></head>
+<body>
+<header class="topbar"><a class="brand" href="/members/">GymFlow</a><nav><a class="active" href="/members/">Members</a><a href="/memberships/">Memberships</a><a href="/payments/">Payments</a></nav></header>
+<main class="container narrow"><p class="eyebrow">MEMBER MANAGEMENT</p><h1>Edit member</h1><section class="panel"><form class="form-grid" method="POST" action="/members/update">
+<input type="hidden" name="member_id" value="{{ member.member_id }}">
+<label>First name<input name="first_name" maxlength="50" value="{{ member.first_name }}" required></label>
+<label>Last name<input name="last_name" maxlength="50" value="{{ member.last_name }}" required></label>
+<label>Email<input name="email" type="email" maxlength="100" value="{{ member.email or '' }}"></label>
+<label>Phone<input name="phone" maxlength="20" value="{{ member.phone or '' }}"></label>
+<div class="form-actions"><button type="submit">Save changes</button><a class="button-link secondary" href="/members/">Cancel</a></div>
+</form></section></main></body></html>
