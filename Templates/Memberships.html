@@ -1,0 +1,12 @@
+SELECT
+    Members.first_name,
+    Members.last_name,
+    Membership_Plans.plan_name,
+    Memberships.start_date,
+    Memberships.end_date,
+    Memberships.status
+FROM Memberships
+JOIN Members
+    ON Memberships.member_id = Members.member_id
+JOIN Membership_Plans
+    ON Memberships.plan_id = Membership_Plans.plan_id;
