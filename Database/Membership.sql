@@ -1,5 +1,4 @@
 
-
 -- Create membership plans
 CREATE TABLE IF NOT EXISTS Membership_Plans (
     plan_id INT PRIMARY KEY AUTO_INCREMENT,
