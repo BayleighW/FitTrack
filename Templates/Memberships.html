@@ -1,56 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>GymFlow - Memberships</title>
-  <link rel="stylesheet" href="/static/style.css">
-</head>
-<body>
-<main>
-  <h1>Membership Management</h1>
-  <section>
-    <h2>Available Plans</h2>
-    <table>
-      <thead><tr><th>Plan</th><th>Duration</th><th>Price</th><th>Description</th></tr></thead>
-      <tbody>
-      {% for plan in plans %}
-        <tr><td>{{ plan[1] }}</td><td>{{ plan[2] }} months</td><td>${{ plan[3] }}</td><td>{{ plan[4] or '' }}</td></tr>
-      {% else %}
-        <tr><td colspan="4">No plans available.</td></tr>
-      {% endfor %}
-      </tbody>
-    </table>
-  </section>
-  <section>
-    <h2>Assign a Membership</h2>
-    <form method="POST" action="/memberships/assign">
-      <label for="member_id">Member</label>
-      <select id="member_id" name="member_id" required>
-      {% for member in members %}<option value="{{ member[0] }}">{{ member[1] }} {{ member[2] }}</option>{% endfor %}
-      </select>
-      <label for="plan_id">Plan</label>
-      <select id="plan_id" name="plan_id" required>
-      {% for plan in plans %}<option value="{{ plan[0] }}">{{ plan[1] }} - ${{ plan[3] }}</option>{% endfor %}
-      </select>
-      <label for="start_date">Start date</label>
-      <input id="start_date" type="date" name="start_date" required>
-      <button type="submit">Assign Membership</button>
-    </form>
-  </section>
-  <section>
-    <h2>Current and Previous Memberships</h2>
-    <table>
-      <thead><tr><th>Member</th><th>Plan</th><th>Start date</th><th>End date</th><th>Status</th></tr></thead>
-      <tbody>
-      {% for item in memberships %}
-        <tr><td>{{ item[1] }} {{ item[2] }}</td><td>{{ item[3] }}</td><td>{{ item[4] }}</td><td>{{ item[5] }}</td><td>{{ item[6] }}</td></tr>
-      {% else %}
-        <tr><td colspan="5">No memberships have been assigned.</td></tr>
-      {% endfor %}
-      </tbody>
-    </table>
-  </section>
-</main>
-</body>
-</html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>GymFlow | Memberships</title><link rel="stylesheet" href="/static/style.css"></head>
+<body><header class="topbar"><a class="brand" href="/members/">GymFlow</a><nav><a href="/members/">Members</a><a class="active" href="/memberships/">Memberships</a><a href="/payments/">Payments</a></nav></header>
+<main class="container"><div class="page-heading"><div><p class="eyebrow">PLANS AND SUBSCRIPTIONS</p><h1>Memberships</h1><p class="muted">Create plans and assign them to members.</p></div></div>
+<section class="panel"><h2>Create a membership plan</h2><form class="form-grid" method="POST" action="/memberships/add_plan"><label>Plan name<input name="plan_name" maxlength="50" placeholder="e.g. Student" required></label><label>Duration in months<input name="duration_months" type="number" min="1" required></label><label>Price ($)<input name="price" type="number" min="0" step="0.01" required></label><label>Description<input name="description" maxlength="255" placeholder="What is included?"></label><div class="form-actions"><button type="submit">Create plan</button></div></form></section>
+<section class="panel"><h2>Available plans</h2><div class="table-wrap"><table><thead><tr><th>Plan</th><th>Duration</th><th>Price</th><th>Description</th></tr></thead><tbody>{% for plan in plans %}<tr><td><strong>{{ plan.plan_name }}</strong></td><td>{{ plan.duration_months }} months</td><td>${{ '%.2f'|format(plan.price) }}</td><td>{{ plan.description or '—' }}</td></tr>{% else %}<tr><td colspan="4" class="empty">No plans created yet.</td></tr>{% endfor %}</tbody></table></div></section>
+<section class="panel"><h2>Assign a membership</h2><form class="form-grid" method="POST" action="/memberships/assign"><label>Member<select name="member_id" required><option value="">Choose a member</option>{% for member in members %}<option value="{{ member.member_id }}">{{ member.first_name }} {{ member.last_name }}</option>{% endfor %}</select></label><label>Plan<select name="plan_id" required><option value="">Choose a plan</option>{% for plan in plans %}<option value="{{ plan.plan_id }}">{{ plan.plan_name }} - ${{ plan.price }}</option>{% endfor %}</select></label><label>Start date<input type="date" name="start_date" required></label><div class="form-actions"><button type="submit" {% if not members or not plans %}disabled{% endif %}>Assign membership</button></div></form></section>
+<section class="panel"><h2>Membership history</h2><div class="table-wrap"><table><thead><tr><th>Member</th><th>Plan</th><th>Start date</th><th>End date</th><th>Status</th></tr></thead><tbody>{% for item in memberships %}<tr><td>{{ item.first_name }} {{ item.last_name }}</td><td>{{ item.plan_name }}</td><td>{{ item.start_date }}</td><td>{{ item.end_date }}</td><td><span class="status">{{ item.display_status }}</span></td></tr>{% else %}<tr><td colspan="5" class="empty">No memberships assigned yet.</td></tr>{% endfor %}</tbody></table></div></section>
+</main></body></html>
